@@ -1,6 +1,20 @@
 import { useEffect, useState } from 'react'
 import TraceCanvas from './TraceCanvas.jsx'
+import Confetti from './Confetti.jsx'
 import { useSpeech } from '../hooks/useSpeech.js'
+
+const PRAISES = [
+  'Awesome! You learned it! 🌟',
+  'Shaabbaas! शानदार! 👏',
+  'Ekdam barobar! 💯',
+  'Brilliant work! Keep it up! 🔥',
+  'Mast! You’re doing great! ✨',
+  'Wah! One more step closer! 🚀',
+  'Superstar! You nailed it! 🏆',
+  'Beautifully done! 💚',
+  'Zabardast! Keep shining! 🎉',
+  'You’re getting better every day! 🌈',
+]
 
 export default function LessonView({ lesson, progress, markLearned, onBack, onQuiz }) {
   const [index, setIndex] = useState(() => {
@@ -10,6 +24,8 @@ export default function LessonView({ lesson, progress, markLearned, onBack, onQu
   const [showIntro, setShowIntro] = useState(true)
   const [tracing, setTracing] = useState(false)
   const [finished, setFinished] = useState(false)
+  const [celebration, setCelebration] = useState(false)
+  const [praise, setPraise] = useState('')
   const { speak, speaking, error } = useSpeech()
 
   const item = lesson.items[index]
@@ -22,12 +38,23 @@ export default function LessonView({ lesson, progress, markLearned, onBack, onQu
     setTracing(false)
   }, [index])
 
+  useEffect(() => {
+    if (!celebration) return
+    const timer = window.setTimeout(() => {
+      setCelebration(false)
+      if (isLast) setFinished(true)
+      else setIndex((i) => i + 1)
+    }, 1500)
+    return () => window.clearTimeout(timer)
+  }, [celebration, isLast])
+
   const hear = () => speak(item.dev)
 
   const next = () => {
+    if (celebration) return
     markLearned(item.id)
-    if (isLast) setFinished(true)
-    else setIndex((i) => i + 1)
+    setPraise(PRAISES[Math.floor(Math.random() * PRAISES.length)])
+    setCelebration(true)
   }
 
   if (finished) {
@@ -114,14 +141,26 @@ export default function LessonView({ lesson, progress, markLearned, onBack, onQu
         <button
           className="btn ghost"
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
-          disabled={index === 0}
+          disabled={index === 0 || celebration}
         >
           ← Prev
         </button>
-        <button className="btn primary" onClick={next}>
+        <button className="btn primary" onClick={next} disabled={celebration}>
           {isLast ? 'Finish ✓' : 'I learned it →'}
         </button>
       </footer>
+
+      {celebration && (
+        <div className="learn-celebration" role="status" aria-live="polite">
+          <Confetti />
+          <div className="learn-celebration-card">
+            <div className="learn-celebration-emoji">🎉</div>
+            <h2>{praise}</h2>
+            <p>{item.dev} · {item.roman}</p>
+            <span>Keep up the great work!</span>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
