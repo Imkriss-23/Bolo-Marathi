@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.bolo_marathi.twa",
+      "sha256_cert_fingerprints": [
+        "A9:5B:DF:FA:D4:11:D1:37:1C:FE:D8:66:51:F4:E3:EA:79:DB:EF:4B:7A:14:30:00:27:27:7E:59:39:6D:68:68"
+      ]
+    }
+  }
+]
