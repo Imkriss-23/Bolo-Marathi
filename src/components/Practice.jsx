@@ -6,14 +6,26 @@ import Confetti from './Confetti.jsx'
 const QUIZ_LEN = 8
 
 const PRAISES = [
-  'You did great! 🌟',
-  'Shaabbaas! 👏',
-  'Ekdam barobar! 💯',
-  'Amazing! Keep going! 🚀',
-  'Chan! You nailed it! 🎯',
-  'So proud of you! 🌱',
-  'You are on fire! 🔥',
-  'Beautiful! Mast! ✨',
+  'Brilliant! You got it! 🌟',
+  'Shaabbaas! That was perfect! 👏',
+  'Ekdam barobar! 10/10 energy! 💯',
+  'You’re a Marathi superstar! ⭐',
+  'Wah! Kya baat hai! 🔥',
+  'Mast jawab! Keep shining! ✨',
+  'Spot on! Your practice is paying off! 🎯',
+  'Ayy, look at you go! 🚀',
+  'Superb! You’re getting better every time! 🏆',
+  'Zabardast! Absolutely nailed it! 💥',
+  'That’s the way! सुंदर! 🌸',
+  'Too good! Your brain is on fire! 🧠',
+  'Excellent work! Give yourself a high-five! 🙌',
+  'Correct! Marathi is becoming your superpower! 💚',
+  'Wah re wah! काय भारी! 🎉',
+  'Flawless! Keep that streak alive! ⚡',
+  'You smashed that one! 💪',
+  'Perfect answer! भारी काम! 🌈',
+  'Champion move! You should be proud! 🥇',
+  'Yes! You’re learning like a pro! 😎',
 ]
 
 function shuffle(arr) {
